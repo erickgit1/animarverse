@@ -82,6 +82,12 @@ section{padding:72px 0}
 .oferta .preco{font:800 72px/1 "Barlow Condensed";color:#fff;margin:10px 0 4px}
 .oferta .de{color:var(--mut);text-decoration:line-through;font-size:18px}
 .oferta ul{text-align:left;margin:22px 0 26px}
+.planos{display:grid;gap:22px;align-items:start}
+@media(min-width:860px){.planos{grid-template-columns:1fr 1fr}}
+.oferta{position:relative;border-color:var(--linha);width:100%}
+.oferta.destaque{border-color:var(--m);box-shadow:0 0 0 4px rgba(245,184,46,.12)}
+.oferta .off{position:absolute;top:-18px;right:18px;background:#e5484d;color:#fff;font:800 24px/1 "Barlow Condensed",sans-serif;padding:10px 14px;border-radius:12px;transform:rotate(4deg);box-shadow:0 4px 0 #9b2a2e}
+.oferta .tag{margin-bottom:6px}
 /* faq */
 details{border-bottom:2px solid var(--linha);padding:18px 0}
 summary{cursor:pointer;list-style:none;font:800 24px/1.1 "Barlow Condensed";text-transform:uppercase;display:flex;justify-content:space-between;gap:14px}
@@ -159,7 +165,7 @@ footer{padding:40px 22px 120px;color:var(--mut);font-size:14px;text-align:center
     <div class="kit">
       <div class="card reveal"><div class="n">1</div><div><h3>Guia em PDF · 21 páginas</h3><p>Visual, direto e cheio de imagens. Da instalação ao post publicado, com os prompts prontos pra copiar.</p></div></div>
       <div class="card reveal"><div class="n">2</div><div><h3>Skill Animarverse</h3><p>O "cérebro extra" que faz o Claude saber criar personagens, cenários, roteiro, legenda e o vídeo final.</p></div></div>
-      <div class="card reveal"><div class="n">3</div><div><h3>Série de exemplo</h3><p>O episódio 1 de <b>Portal 7</b>, pronto pra gerar e ver tudo funcionando no primeiro dia.</p></div></div>
+      <div class="card reveal"><div class="n">3</div><div><h3>5 séries prontas <span class="m" style="font-size:20px">· Kit Completo</span></h3><p>Personagens, mundo e o episódio 1 de cinco séries diferentes, prontos pra gerar e postar.</p></div></div>
       <div class="card reveal"><div class="n">4</div><div><h3>Biblioteca de prompts</h3><p>Os comandos certos pra série nova, próximo episódio, refazer cena, mais impacto e legenda do post.</p></div></div>
     </div>
   </div>
@@ -225,19 +231,39 @@ footer{padding:40px 22px 120px;color:var(--mut);font-size:14px;text-align:center
 <!-- OFERTA -->
 <section id="oferta" class="alt">
   <div class="w">
-    <div class="oferta reveal">
-      <span class="tag">Kit Animarverse</span>
-      <h2 style="margin-top:16px">Do prompt ao <span class="m">Reels</span></h2>
-      <div id="preco-bloco" hidden><div class="de" id="preco-de"></div><div class="preco" id="preco"></div><div class="mut" id="parcela"></div></div>
-      <ul class="chk">
-        <li>Guia em PDF com 21 páginas</li>
-        <li>Skill Animarverse para o Claude</li>
-        <li>Série de exemplo Portal 7</li>
-        <li>Biblioteca de prompts</li>
-      </ul>
-      <a class="btn full cta" href="#" data-checkout>Quero o kit agora</a>
-      <div class="selo">Pagamento seguro pela Cakto · Acesso imediato no e-mail</div>
+    <div style="text-align:center;margin-bottom:28px"><div class="kick">Escolha o seu kit</div><h2>Do prompt ao <span class="m">Reels</span></h2></div>
+    <div class="planos">
+      <div class="oferta reveal">
+        <span class="off">-58%</span>
+        <span class="tag">Essencial</span>
+        <div class="de">De R$ 47,00</div>
+        <div class="preco">R$ 19,90</div>
+        <div class="mut" style="font-size:15px">ou 4x de R$ 5,63 no cartão</div>
+        <ul class="chk">
+          <li>Guia em PDF com 21 páginas</li>
+          <li>Skill Animarverse para o Claude</li>
+          <li>Biblioteca de prompts</li>
+        </ul>
+        <a class="btn full cta" href="https://pay.cakto.com.br/3fbda6c_1428521" target="_blank" rel="noopener">Quero o Essencial</a>
+      </div>
+      <div class="oferta destaque reveal">
+        <span class="off">-58%</span>
+        <span class="tag">Kit Completo</span>
+        <div class="de">De R$ 111,00</div>
+        <div class="preco">R$ 47,00</div>
+        <div class="mut" style="font-size:15px">Tudo do Essencial + bônus</div>
+        <ul class="chk">
+          <li>Guia em PDF com 21 páginas</li>
+          <li>Skill Animarverse para o Claude</li>
+          <li>Biblioteca de prompts</li>
+          <li><b>Pack com 5 séries prontas</b> pra gerar o episódio 1</li>
+          <li><b>30 temas de ciência</b> com frase de abertura</li>
+          <li><b>Modelos de legenda</b> que puxam comentário</li>
+        </ul>
+        <a class="btn full cta" href="https://pay.cakto.com.br/3fwr849_1428623" target="_blank" rel="noopener">Quero o Kit Completo</a>
+      </div>
     </div>
+    <div class="selo" style="text-align:center;margin-top:18px">Pagamento seguro pela Cakto · Acesso imediato no e-mail</div>
   </div>
 </section>
 
@@ -267,14 +293,7 @@ footer{padding:40px 22px 120px;color:var(--mut);font-size:14px;text-align:center
 <div class="fixa" id="fixa"><a class="btn cta" href="#oferta">Quero criar a minha série</a></div>
 
 <script>
-// ===== CONFIGURE AQUI =====
-const CHECKOUT = 'https://pay.cakto.com.br/3fbda6c_1428521';            // link do checkout da Cakto, ex.: 'https://pay.cakto.com.br/xxxxx'
-const PRECO = 'R$ 19,90';               // ex.: 'R$ 47'   (vazio = não mostra preço)
-const PRECO_DE = 'De R$ 47,00';            // ex.: 'De R$ 97' (opcional)
-const PARCELA = 'ou 4x de R$ 5,63 no cartão';             // ex.: 'ou 5x de R$ 10,48' (opcional)
-// ==========================
-if (CHECKOUT) document.querySelectorAll('[data-checkout]').forEach(a => { a.href = CHECKOUT; a.target = '_blank'; a.rel = 'noopener'; });
-if (PRECO) { document.getElementById('preco-bloco').hidden = false; document.getElementById('preco').textContent = PRECO; document.getElementById('preco-de').textContent = PRECO_DE; document.getElementById('parcela').textContent = PARCELA; }
+// Links de checkout e preços ficam direto nos cartões da seção #oferta.
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .15 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 const fixa = document.getElementById('fixa'), oferta = document.getElementById('oferta');
