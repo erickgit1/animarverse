@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animarverse · Crie sua série animada com IA</title>
+<meta name="description" content="Guia + skill para o Claude: crie séries animadas para Reels e TikTok, do roteiro ao vídeo pronto, sem saber programar.">
+<meta property="og:title" content="Animarverse · Do prompt ao Reels">
+<meta property="og:description" content="Crie sua própria série animada com IA, do roteiro ao MP4 pronto pra postar.">
+<meta property="og:image" content="img/g_p01.jpg">
+<meta name="theme-color" content="#15161c">
+<link rel="preload" href="img/barlow-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(img/barlow-800-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(img/barlow-800-latinext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-display:swap;src:url(img/barlow-800i-latin.woff2) format("woff2")}
+:root{--bg:#15161c;--bg2:#1c1e26;--card:#0f1015;--linha:#2a2c37;--txt:#e9e6dd;--mut:#9da1ad;--m:#f5b82e;--m2:#ffcf5c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}
+.bc,h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.3px;line-height:.95;margin:0}
+h1{font-size:clamp(54px,13vw,104px)}h2{font-size:clamp(40px,9vw,68px);margin-bottom:18px}h3{font-size:28px;margin-bottom:6px}
+.m{color:var(--m)}.mut{color:var(--mut)}
+p{margin:0 0 16px}
+section{padding:72px 0}
+.tag{display:inline-block;font:800 17px/1 "Barlow Condensed",sans-serif;letter-spacing:1.5px;text-transform:uppercase;background:var(--m);color:#15161c;padding:7px 12px;border-radius:6px}
+.kick{font:800 18px/1 "Barlow Condensed",sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--m);color:#15161c;text-decoration:none;font:800 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:20px 34px;border-radius:14px;box-shadow:0 6px 0 #a87814;transition:transform .12s,box-shadow .12s}
+.btn:hover{background:var(--m2)}.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a87814}
+.btn.full{width:100%}
+.selo{font-size:14px;color:var(--mut);margin-top:12px}
+/* topo */
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
+.top a.mini{font:800 18px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--m);text-decoration:none}
+/* hero */
+.hero{padding:20px 22px 64px;display:grid;gap:36px;align-items:center}
+.hero .sub{font-size:20px;color:#d6d3cb;margin:20px 0 26px;max-width:560px}
+.cel{position:relative;width:min(300px,78vw);margin:0 auto;aspect-ratio:9/16;border-radius:38px;border:10px solid #2a2c37;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.cel video,.cel img{width:100%;height:100%;object-fit:cover}
+.cel .chip{position:absolute;left:12px;top:12px;font:800 13px "Barlow Condensed";text-transform:uppercase;background:rgba(15,16,22,.8);color:var(--m);padding:5px 9px;border-radius:20px}
+@media(min-width:860px){.hero{grid-template-columns:1.15fr .85fr;padding-top:40px}}
+/* faixa de rolagem */
+.faixa{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 18px;margin:0 -22px;scrollbar-width:none}
+.faixa::-webkit-scrollbar{display:none}
+.faixa img{flex:0 0 auto;width:180px;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:3px solid var(--linha);scroll-snap-align:start}
+@media(min-width:860px){.faixa img{width:200px}}
+/* cards */
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:2px solid var(--linha);border-radius:20px;padding:24px}
+.card p{margin:0;color:#cfccc4}
+.n{width:52px;height:52px;border-radius:50%;background:var(--m);color:#15161c;font:800 32px/52px "Barlow Condensed";text-align:center;margin-bottom:14px}
+.ico{font-size:30px;margin-bottom:10px}
+.alt{background:var(--bg2)}
+/* kit */
+.kit{display:grid;gap:16px}
+.kit .card{display:flex;gap:18px;align-items:flex-start}
+.kit .n{flex:0 0 52px;margin:0}
+/* capitulos */
+.caps{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.caps li{display:flex;gap:16px;padding:14px 0;border-bottom:2px solid var(--linha);align-items:baseline}
+.caps b{font:800 26px "Barlow Condensed";color:var(--m);min-width:40px}
+@media(min-width:760px){.caps{grid-template-columns:1fr 1fr;column-gap:40px}}
+/* lista check */
+.chk{list-style:none;padding:0;margin:0}
+.chk li{position:relative;padding-left:40px;margin-bottom:14px}
+.chk li::before{content:"";position:absolute;left:0;top:3px;width:24px;height:24px;border-radius:7px;background:var(--m)}
+.chk li::after{content:"";position:absolute;left:8px;top:7px;width:6px;height:12px;border:solid #15161c;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.nao li::before{background:transparent;border:3px solid #555a66}.nao li::after{display:none}
+/* prompt */
+.prompt{background:var(--card);border:2px solid var(--linha);border-radius:18px;padding:18px 20px;font:16px/1.5 ui-monospace,Consolas,monospace;color:#d7dae2}
+.prompt span{display:block;font:800 14px "Barlow Condensed";letter-spacing:2px;text-transform:uppercase;color:var(--m);margin-bottom:6px}
+/* duas colunas imagem/texto */
+.dupla{display:grid;gap:28px;align-items:center}
+@media(min-width:860px){.dupla{grid-template-columns:1fr 1fr}}
+.duo-img{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo-img img{border-radius:18px;border:3px solid var(--linha);aspect-ratio:9/16;object-fit:cover}
+/* oferta */
+.oferta{background:var(--card);border:3px solid var(--m);border-radius:26px;padding:30px 24px;text-align:center;max-width:560px;margin:0 auto}
+.oferta .preco{font:800 72px/1 "Barlow Condensed";color:#fff;margin:10px 0 4px}
+.oferta .de{color:var(--mut);text-decoration:line-through;font-size:18px}
+.oferta ul{text-align:left;margin:22px 0 26px}
+/* faq */
+details{border-bottom:2px solid var(--linha);padding:18px 0}
+summary{cursor:pointer;list-style:none;font:800 24px/1.1 "Barlow Condensed";text-transform:uppercase;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--m);font-size:30px;line-height:.8}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 0;color:#cfccc4}
+/* rodape e barra fixa */
+footer{padding:40px 22px 120px;color:var(--mut);font-size:14px;text-align:center}
+.fixa{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(21,22,28,.94);backdrop-filter:blur(8px);border-top:2px solid var(--linha);transform:translateY(110%);transition:transform .25s;z-index:10}
+.fixa.on{transform:none}
+.fixa .btn{width:100%;font-size:22px;padding:16px}
+@media(min-width:860px){.fixa{display:none}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="w top"><span class="tag">Animarverse</span><a class="mini" href="#oferta">Quero o kit →</a></div>
+
+<!-- HERO -->
+<header class="w hero">
+  <div>
+    <div class="kick">Guia + skill para o Claude</div>
+    <h1>Crie sua série <span class="m">animada</span> com IA</h1>
+    <p class="sub">Personagens, cenários, roteiro, legenda e o vídeo pronto pra postar no Reels. Você pede em uma frase, o Claude faz o resto. <b>Sem saber desenhar e sem saber programar.</b></p>
+    <a class="btn cta" href="#oferta">Quero criar a minha série</a>
+    <div class="selo">Acesso imediato · PDF + skill pra baixar</div>
+  </div>
+  <div class="cel"><video src="img/demo.mp4" poster="img/demo-capa.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="chip">Feito com a skill</span></div>
+</header>
+
+<!-- GANCHO -->
+<section class="alt">
+  <div class="w">
+    <div class="kick">Você já viu essas animações</div>
+    <h2>Parece coisa de <span class="m">estúdio.</span> Não é.</h2>
+    <p>Aquelas séries animadas com personagem carismático, legenda amarela e "comenta 1 ou 2" no final estão prendendo muita gente no Reels. Quem assiste o episódio 1 segue o perfil pra ver o 2.</p>
+    <p>A boa notícia: dá pra fazer igual, do seu computador, com a IA fazendo o trabalho pesado. Este kit te mostra o caminho e te entrega a ferramenta pronta.</p>
+  </div>
+  <div class="w" style="margin-top:26px">
+    <div class="faixa">
+      <img src="img/g_p01.jpg" alt="Quatro personagens lado a lado num campo low-poly" loading="lazy">
+      <img src="img/e_p04.jpg" alt="Personagem de costas diante de cinco gosmas verdes" loading="lazy">
+      <img src="img/g_p07.jpg" alt="Herói enfrentando o rei gosma no deserto" loading="lazy">
+      <img src="img/g_p09.jpg" alt="Painel de ciência explicando por que o bocejo pega" loading="lazy">
+      <img src="img/g_p03.jpg" alt="Dois personagens na floresta à noite com fogueira" loading="lazy">
+      <img src="img/e_p11.jpg" alt="Vilão de capuz com olhos vermelhos, nível 99" loading="lazy">
+      <img src="img/g_p10.jpg" alt="Tela final com a enquete 1 ou 2" loading="lazy">
+      <img src="img/g_p04.jpg" alt="Personagem andando na cidade à noite" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section>
+  <div class="w">
+    <div class="kick">Como funciona</div>
+    <h2>Do prompt ao Reels em <span class="m">3 passos</span></h2>
+    <div class="grid g3">
+      <div class="card reveal"><div class="n">1</div><h3>Instala a skill</h3><p>Uns 10 minutos, uma vez só. O guia mostra o passo a passo com o Claude te ajudando.</p></div>
+      <div class="card reveal"><div class="n">2</div><h3>Pede a série</h3><p>Escreve o tema e os personagens. O Claude cria o roteiro, as cenas e a curiosidade do episódio.</p></div>
+      <div class="card reveal"><div class="n">3</div><h3>Recebe o vídeo</h3><p>Um MP4 vertical pronto pro Reels e o TikTok, com legenda e a enquete no final.</p></div>
+    </div>
+    <div class="prompt reveal" style="margin-top:22px"><span>Literalmente assim</span>Cria uma série animada sobre uma estudante que cai dentro de um jogo. Faz o episódio 1.</div>
+  </div>
+</section>
+
+<!-- O QUE VEM -->
+<section class="alt">
+  <div class="w">
+    <div class="kick">O que você recebe</div>
+    <h2>O kit <span class="m">completo</span></h2>
+    <div class="kit">
+      <div class="card reveal"><div class="n">1</div><div><h3>Guia em PDF · 21 páginas</h3><p>Visual, direto e cheio de imagens. Da instalação ao post publicado, com os prompts prontos pra copiar.</p></div></div>
+      <div class="card reveal"><div class="n">2</div><div><h3>Skill Animarverse</h3><p>O "cérebro extra" que faz o Claude saber criar personagens, cenários, roteiro, legenda e o vídeo final.</p></div></div>
+      <div class="card reveal"><div class="n">3</div><div><h3>Série de exemplo</h3><p>O episódio 1 de <b>Portal 7</b>, pronto pra gerar e ver tudo funcionando no primeiro dia.</p></div></div>
+      <div class="card reveal"><div class="n">4</div><div><h3>Biblioteca de prompts</h3><p>Os comandos certos pra série nova, próximo episódio, refazer cena, mais impacto e legenda do post.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- A SKILL -->
+<section>
+  <div class="w dupla">
+    <div class="duo-img reveal"><img src="img/g_p05.jpg" alt="Herói de costas numa caverna com cristais" loading="lazy"><img src="img/g_p08.jpg" alt="Personagem comemorando level up na neve" loading="lazy"></div>
+    <div>
+      <div class="kick">O que a skill faz por você</div>
+      <h2>Você dirige. <span class="m">A IA anima.</span></h2>
+      <ul class="chk">
+        <li>Personagens 2D com expressões, poses e plaquinha de nível</li>
+        <li>6 cenários low-poly em dia, tarde, noite, deserto e neve</li>
+        <li>Monstros, chefão, fogueira, portal, cristais e baú</li>
+        <li>Legenda automática de 3 palavras com destaque amarelo</li>
+        <li>Painel de curiosidade científica e tela de enquete "1 ou 2"</li>
+        <li>Narração com vozes do ElevenLabs ou com a sua própria voz</li>
+        <li>Vídeo vertical 1080x1920 pronto pro Reels e o TikTok</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GUIA -->
+<section class="alt">
+  <div class="w">
+    <div class="kick">Dentro do guia</div>
+    <h2>Os <span class="m">10 capítulos</span></h2>
+    <ul class="caps">
+      <li><b>01</b>Baixe e instale a skill</li>
+      <li><b>02</b>Por que animação prende</li>
+      <li><b>03</b>Anatomia de um episódio que segura até o fim</li>
+      <li><b>04</b>Crie personagens que o público reconhece</li>
+      <li><b>05</b>Monte os cenários</li>
+      <li><b>06</b>Voz e legenda</li>
+      <li><b>07</b>Do roteiro ao MP4</li>
+      <li><b>08</b>Postar e crescer com a enquete</li>
+      <li><b>09</b>Biblioteca de prompts</li>
+      <li><b>10</b>Deu ruim, e agora?</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PRA QUEM -->
+<section>
+  <div class="w">
+    <div class="grid g2">
+      <div class="card reveal">
+        <h3 class="m" style="font-size:34px;margin-bottom:16px">É pra você se</h3>
+        <ul class="chk">
+          <li>Quer um perfil que cresce com conteúdo próprio</li>
+          <li>Tem ideia de história mas não sabe animar</li>
+          <li>Cria conteúdo e quer um formato que gera comentário</li>
+          <li>Quer usar IA de um jeito que ninguém do seu nicho usa</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3 style="font-size:34px;margin-bottom:16px">Você vai precisar de</h3>
+        <ul class="chk nao">
+          <li>Um computador Windows ou Mac (não precisa ser potente)</li>
+          <li>Assinatura paga do Claude (Pro ou superior) e o app do Claude para computador</li>
+          <li>ElevenLabs para as vozes (opcional, tem plano grátis)</li>
+        </ul>
+        <p class="mut" style="margin-top:12px;font-size:15px">Não precisa saber programar: o Claude instala e configura junto com você.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section id="oferta" class="alt">
+  <div class="w">
+    <div class="oferta reveal">
+      <span class="tag">Kit Animarverse</span>
+      <h2 style="margin-top:16px">Do prompt ao <span class="m">Reels</span></h2>
+      <div id="preco-bloco" hidden><div class="de" id="preco-de"></div><div class="preco" id="preco"></div><div class="mut" id="parcela"></div></div>
+      <ul class="chk">
+        <li>Guia em PDF com 21 páginas</li>
+        <li>Skill Animarverse para o Claude</li>
+        <li>Série de exemplo Portal 7</li>
+        <li>Biblioteca de prompts</li>
+      </ul>
+      <a class="btn full cta" href="#" data-checkout>Quero o kit agora</a>
+      <div class="selo">Pagamento seguro pela Cakto · Acesso imediato no e-mail</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="w">
+    <div class="kick">Perguntas</div>
+    <h2>Ficou alguma <span class="m">dúvida?</span></h2>
+    <details><summary>Preciso saber programar?</summary><p>Não. Você conversa com o Claude em português e ele faz os comandos. O guia mostra exatamente o que escrever.</p></details>
+    <details><summary>Funciona no celular?</summary><p>A criação é no computador (Windows ou Mac), no app do Claude. O vídeo que sai de lá você manda pro celular e posta normalmente.</p></details>
+    <details><summary>Preciso pagar o Claude?</summary><p>Sim. A skill funciona no app do Claude para computador, que precisa de uma assinatura paga (Pro ou superior). O kit não inclui a assinatura.</p></details>
+    <details><summary>E a voz dos personagens?</summary><p>Você pode usar o ElevenLabs (tem plano grátis) ou gravar as falas no celular. Sem voz, o vídeo sai com legenda e serve pra testar.</p></details>
+    <details><summary>Posso criar qualquer tipo de série?</summary><p>Sim: aventura, fantasia, escola, mistério, humor. Você escolhe o tema, os personagens e o tom. O estilo visual é o low-poly com personagens 2D do kit.</p></details>
+    <details><summary>Como recebo o kit?</summary><p>Logo depois do pagamento você recebe o acesso ao PDF e à skill para baixar.</p></details>
+  </div>
+</section>
+
+<section style="padding-top:20px;text-align:center">
+  <div class="w">
+    <h2>Seu episódio 1 está a <span class="m">um prompt</span> de distância</h2>
+    <a class="btn cta" href="#oferta" style="margin-top:14px">Quero o kit</a>
+  </div>
+</section>
+
+<footer class="w">Animarverse · Kit "Do prompt ao Reels"<br>Claude é uma marca da Anthropic. Este kit não é um produto oficial da Anthropic.</footer>
+
+<div class="fixa" id="fixa"><a class="btn cta" href="#oferta">Quero criar a minha série</a></div>
+
+<script>
+// ===== CONFIGURE AQUI =====
+const CHECKOUT = '';            // link do checkout da Cakto, ex.: 'https://pay.cakto.com.br/xxxxx'
+const PRECO = '';               // ex.: 'R$ 47'   (vazio = não mostra preço)
+const PRECO_DE = '';            // ex.: 'De R$ 97' (opcional)
+const PARCELA = '';             // ex.: 'ou 5x de R$ 10,48' (opcional)
+// ==========================
+if (CHECKOUT) document.querySelectorAll('[data-checkout]').forEach(a => { a.href = CHECKOUT; a.target = '_blank'; a.rel = 'noopener'; });
+if (PRECO) { document.getElementById('preco-bloco').hidden = false; document.getElementById('preco').textContent = PRECO; document.getElementById('preco-de').textContent = PRECO_DE; document.getElementById('parcela').textContent = PARCELA; }
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+const fixa = document.getElementById('fixa'), oferta = document.getElementById('oferta');
+addEventListener('scroll', () => { const r = oferta.getBoundingClientRect(); fixa.classList.toggle('on', scrollY > 600 && (r.top > innerHeight || r.bottom < 0)); }, { passive: true });
+</script>
+</body>
+</html>
