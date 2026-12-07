@@ -268,10 +268,10 @@ footer{padding:40px 22px 120px;color:var(--mut);font-size:14px;text-align:center
 
 <script>
 // ===== CONFIGURE AQUI =====
-const CHECKOUT = '';            // link do checkout da Cakto, ex.: 'https://pay.cakto.com.br/xxxxx'
-const PRECO = '';               // ex.: 'R$ 47'   (vazio = não mostra preço)
-const PRECO_DE = '';            // ex.: 'De R$ 97' (opcional)
-const PARCELA = '';             // ex.: 'ou 5x de R$ 10,48' (opcional)
+const CHECKOUT = 'https://pay.cakto.com.br/3fbda6c_1428521';            // link do checkout da Cakto, ex.: 'https://pay.cakto.com.br/xxxxx'
+const PRECO = 'R$ 19,90';               // ex.: 'R$ 47'   (vazio = não mostra preço)
+const PRECO_DE = 'De R$ 47,00';            // ex.: 'De R$ 97' (opcional)
+const PARCELA = 'ou 4x de R$ 5,63 no cartão';             // ex.: 'ou 5x de R$ 10,48' (opcional)
 // ==========================
 if (CHECKOUT) document.querySelectorAll('[data-checkout]').forEach(a => { a.href = CHECKOUT; a.target = '_blank'; a.rel = 'noopener'; });
 if (PRECO) { document.getElementById('preco-bloco').hidden = false; document.getElementById('preco').textContent = PRECO; document.getElementById('preco-de').textContent = PRECO_DE; document.getElementById('parcela').textContent = PARCELA; }
