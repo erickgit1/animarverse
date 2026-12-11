@@ -5,243 +5,256 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Animarverse · Crie sua série animada com IA</title>
 <meta name="description" content="Guia + skill para o Claude: crie séries animadas para Reels e TikTok, do roteiro ao vídeo pronto, sem saber programar.">
-<meta property="og:title" content="Animarverse · Do prompt ao Reels">
-<meta property="og:description" content="Crie sua própria série animada com IA, do roteiro ao MP4 pronto pra postar.">
-<meta property="og:image" content="img/g_p01.jpg">
-<meta name="theme-color" content="#15161c">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://erickgit1.github.io/animarverse/">
+<meta property="og:title" content="Animarverse · Crie sua série animada com IA">
+<meta property="og:description" content="Você conta a ideia em uma frase. Sai um episódio vertical pronto pra postar.">
+<meta property="og:image" content="https://erickgit1.github.io/animarverse/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b2350">
 <link rel="preload" href="img/barlow-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(img/barlow-800-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(img/barlow-800-latinext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
 @font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-display:swap;src:url(img/barlow-800i-latin.woff2) format("woff2")}
-:root{--bg:#15161c;--bg2:#1c1e26;--card:#0f1015;--linha:#2a2c37;--txt:#e9e6dd;--mut:#9da1ad;--m:#f5b82e;--m2:#ffcf5c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--txt);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-img,video{display:block;max-width:100%}
-a{color:inherit}
-.w{max-width:1080px;margin:0 auto;padding:0 22px}
-.bc,h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.3px;line-height:.95;margin:0}
-h1{font-size:clamp(54px,13vw,104px)}h2{font-size:clamp(40px,9vw,68px);margin-bottom:18px}h3{font-size:28px;margin-bottom:6px}
-.m{color:var(--m)}.mut{color:var(--mut)}
-p{margin:0 0 16px}
-section{padding:72px 0}
-.tag{display:inline-block;font:800 17px/1 "Barlow Condensed",sans-serif;letter-spacing:1.5px;text-transform:uppercase;background:var(--m);color:#15161c;padding:7px 12px;border-radius:6px}
-.kick{font:800 18px/1 "Barlow Condensed",sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--m);color:#15161c;text-decoration:none;font:800 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:20px 34px;border-radius:14px;box-shadow:0 6px 0 #a87814;transition:transform .12s,box-shadow .12s}
-.btn:hover{background:var(--m2)}.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a87814}
-.btn.full{width:100%}
-.selo{font-size:14px;color:var(--mut);margin-top:12px}
-/* topo */
-.top{display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
-.top a.mini{font:800 18px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--m);text-decoration:none}
-/* hero */
-.hero{padding:20px 22px 64px;display:grid;gap:36px;align-items:center}
-.hero .sub{font-size:20px;color:#d6d3cb;margin:20px 0 26px;max-width:560px}
-.cel{position:relative;width:min(300px,78vw);margin:0 auto;aspect-ratio:9/16;border-radius:38px;border:10px solid #2a2c37;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+/* Conceito: a perseguição do Ferreiro sai da tela do celular e atravessa o topo. O resto da página é a noite depois do pôr do sol. */
+:root{--noite:#170f26;--noite2:#1f1533;--carta:#120b1f;--linha:#3b2c57;--txt:#f4ece4;--mut:#b9abc9;--m:#f5b82e;--m2:#ffcf5c;--escama:#c2362b;--tinta:#1a1024;
+--titulo:"Barlow Condensed",Impact,sans-serif;--corpo:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:var(--noite);color:var(--txt);font:18px/1.55 var(--corpo);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%}a{color:inherit}p{margin:0 0 16px}
+:focus-visible{outline:3px solid var(--m2);outline-offset:3px}
+.w{max-width:1120px;margin:0 auto;padding-left:20px;padding-right:20px}
+h1,h2,h3{font-family:var(--titulo);font-weight:800;text-transform:uppercase;line-height:.93;margin:0;text-wrap:balance}
+h1{font-size:clamp(52px,14.2vw,118px);letter-spacing:-.5px}h2{font-size:clamp(42px,9.5vw,76px);margin-bottom:16px}h3{font-size:30px;margin-bottom:8px}
+.m{color:var(--m)}.mut{color:var(--mut)}.centro{text-align:center}
+.lead{max-width:60ch;color:#ddd1e2;font-size:19px}
+section{padding:76px 0}.noite{background:var(--noite2)}
+.tag{display:inline-block;font:800 17px/1 var(--titulo);letter-spacing:1.5px;text-transform:uppercase;background:var(--m);color:var(--tinta);padding:7px 12px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--m);color:var(--tinta);text-decoration:none;font:800 26px/1 var(--titulo);text-transform:uppercase;letter-spacing:.5px;padding:20px 32px;border:0;border-radius:14px;box-shadow:0 6px 0 #a06f0c;transition:transform .12s,box-shadow .12s,background .12s;cursor:pointer;text-align:center}
+.btn:hover{background:var(--m2)}.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a06f0c}
+.btn.full{width:100%}.btn.liso{background:none;color:var(--txt);box-shadow:inset 0 0 0 2px var(--linha)}.btn.liso:hover{background:rgba(255,255,255,.06)}
+.selo{font-size:15px;color:var(--mut);margin-top:16px}
+
+/* ---------- topo ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(#262458 0%,#4c2f6d 30%,#8b3f74 56%,#cf6658 80%,#eb9560 100%);padding-bottom:200px}
+.serra{position:absolute;left:0;right:0;bottom:-1px;height:190px;width:100%;z-index:-1}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+.top a{font:800 20px/1 var(--titulo);text-transform:uppercase;text-decoration:none;padding:12px 0}
+.palco{display:grid;gap:24px;justify-items:center;text-align:center}
+.palco .sub{font-size:19px;max-width:34em;margin:0 0 22px}
+.palco .selo{color:#f7e6e0;margin-top:20px}
+.tela{width:min(250px,60vw)}.aparelho{position:relative}
+.cel{position:relative;aspect-ratio:9/16;border-radius:34px;border:9px solid #120b1f;overflow:hidden;background:#120b1f;box-shadow:0 30px 70px rgba(20,8,30,.55)}
 .cel video,.cel img{width:100%;height:100%;object-fit:cover}
-.cel .chip{position:absolute;left:12px;top:12px;font:800 13px "Barlow Condensed";text-transform:uppercase;background:rgba(15,16,22,.8);color:var(--m);padding:5px 9px;border-radius:20px}
-@media(min-width:860px){.hero{grid-template-columns:1.15fr .85fr;padding-top:40px}}
-/* faixa de rolagem */
-.faixa{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 18px;margin:0 -22px;scrollbar-width:none}
-.faixa::-webkit-scrollbar{display:none}
-.faixa img{flex:0 0 auto;width:180px;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:3px solid var(--linha);scroll-snap-align:start}
-@media(min-width:860px){.faixa img{width:200px}}
-/* cards */
-.grid{display:grid;gap:16px}
-@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
-.card{background:var(--card);border:2px solid var(--linha);border-radius:20px;padding:24px}
-.card p{margin:0;color:#cfccc4}
-.n{width:52px;height:52px;border-radius:50%;background:var(--m);color:#15161c;font:800 32px/52px "Barlow Condensed";text-align:center;margin-bottom:14px}
-.ico{font-size:30px;margin-bottom:10px}
-.alt{background:var(--bg2)}
-/* kit */
-.kit{display:grid;gap:16px}
-.kit .card{display:flex;gap:18px;align-items:flex-start}
-.kit .n{flex:0 0 52px;margin:0}
-/* capitulos */
-.caps{list-style:none;padding:0;margin:0;display:grid;gap:0}
-.caps li{display:flex;gap:16px;padding:14px 0;border-bottom:2px solid var(--linha);align-items:baseline}
-.caps b{font:800 26px "Barlow Condensed";color:var(--m);min-width:40px}
-@media(min-width:760px){.caps{grid-template-columns:1fr 1fr;column-gap:40px}}
-/* lista check */
+.som{position:absolute;right:10px;top:10px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:rgba(18,11,31,.85);color:#fff;font:800 17px/1 var(--titulo);text-transform:uppercase;letter-spacing:.5px;cursor:pointer}
+.quem{font-size:14px;line-height:1.4;color:#fff;margin:14px auto 0;max-width:270px}
+.dr{position:absolute;height:auto;pointer-events:none;max-width:none;filter:drop-shadow(0 14px 18px rgba(20,8,30,.35))}
+.dr.pai{width:min(280px,60vw);right:60%;top:34px;z-index:-1}
+.dr.gelo{width:min(200px,44vw);left:70%;top:96px;z-index:-1}
+.dr.areia{width:min(170px,38vw);right:78%;top:190px;z-index:-1}
+.dr.pet{width:min(330px,82vw);left:50%;margin-left:max(-165px,-41vw);bottom:max(-138px,-35vw)}
+.quem{margin-top:min(150px,38vw)}
+@media(min-width:900px){
+ .hero{padding-bottom:190px}.palco{grid-template-columns:1.12fr .88fr;grid-template-areas:"h t" "c t";grid-template-rows:auto 1fr;column-gap:56px;text-align:left;justify-items:start;padding-top:26px}
+ .palco h1{grid-area:h;align-self:end;padding-top:70px;font-size:min(8vw,100px)}.palco .acao{grid-area:c}.palco .tela{grid-area:t;justify-self:center;width:318px}.palco .sub{font-size:21px}
+ .dr.pai{width:380px;right:62%;top:-44px}.dr.gelo{width:290px;left:76%;top:120px}.dr.areia{width:210px;right:86%;top:290px}.dr.pet{width:480px;margin-left:-250px;bottom:-200px}
+ .quem{margin-top:212px;max-width:320px;text-align:center}
+}
+@keyframes foge{from{transform:translate(-120vw,40px)}to{transform:none}}
+@keyframes caca{from{transform:translate(-150vw,-60px) scale(.8)}to{transform:none}}
+@keyframes paira{50%{translate:10px -12px}}
+.dr{animation:paira 5s ease-in-out infinite}
+.dr.pet{animation:foge 1.7s cubic-bezier(.16,.8,.3,1) both,paira 5s ease-in-out 1.7s infinite}
+.dr.pai{animation:caca 2.3s .25s cubic-bezier(.16,.8,.3,1) both,paira 6s ease-in-out 2.6s infinite}
+.dr.gelo{animation:caca 2.6s .4s cubic-bezier(.16,.8,.3,1) both,paira 7s ease-in-out 3s infinite}
+.dr.areia{animation:caca 2.9s .5s cubic-bezier(.16,.8,.3,1) both,paira 6.5s ease-in-out 3.4s infinite}
+
+/* ---------- monte o episódio ---------- */
+.monta{display:grid;gap:30px;margin-top:34px}
+.monta>*{min-width:0}
+fieldset{border:0;padding:0;margin:0 0 24px}legend{font:800 24px/1 var(--titulo);text-transform:uppercase;padding:0;margin-bottom:12px}
+.ops{display:flex;flex-wrap:wrap;gap:10px}
+.ops label{position:relative;cursor:pointer}.ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ops span{display:flex;align-items:center;min-height:46px;padding:8px 16px;border-radius:12px;border:2px solid var(--linha);font-size:17px;line-height:1.2;transition:background .12s,border-color .12s}
+.ops label:hover span{border-color:#6a5490}.ops input:checked+span{background:var(--m);border-color:var(--m);color:var(--tinta);font-weight:600}.ops input:focus-visible+span{outline:3px solid var(--m2);outline-offset:3px}
+.pedido{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center;background:var(--carta);border:2px solid var(--linha);border-radius:22px;padding:16px}
+.pedido figure{margin:0}.pedido img{border-radius:12px;aspect-ratio:9/16;object-fit:cover;width:100%}
+.pedido figcaption{font-size:13px;line-height:1.3;color:var(--mut);margin-top:8px}
+.pedido p{font-size:19px;line-height:1.5;margin:0}.pedido b{color:var(--m2);font-weight:600}
+.botoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+@media(min-width:900px){.monta{grid-template-columns:1fr 1fr;gap:56px;align-items:start}.pedido{grid-template-columns:190px 1fr;gap:26px;padding:22px}.pedido p{font-size:22px}}
+@media(max-width:520px){.botoes .btn{width:100%}.palco .btn{font-size:24px;padding:20px 24px}}
+
+/* ---------- por que prende ---------- */
+.momentos{display:grid;gap:40px;margin-top:38px}
+.momentos article{display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center}
+.momentos video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:var(--carta)}
+.momentos p{margin:0;color:#ddd1e2}
+@media(min-width:900px){.momentos{grid-template-columns:repeat(3,1fr);gap:34px}.momentos article{grid-template-columns:1fr;align-items:start}.momentos video{border-radius:24px}}
+
+/* ---------- o que sai do kit ---------- */
+.faixa{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin:34px -20px 0;padding:0 20px 14px;scrollbar-width:thin;scrollbar-color:var(--linha) transparent}
+.faixa figure{flex:0 0 178px;margin:0;scroll-snap-align:center}
+.faixa img,.faixa video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:var(--carta)}
+.faixa figcaption{font-size:15px;line-height:1.35;color:var(--mut);margin-top:10px}.faixa figcaption b{display:block;font:800 22px/1.1 var(--titulo);text-transform:uppercase;color:var(--txt)}
+@media(min-width:1100px){.faixa{margin:38px 0 0;padding:0;overflow:visible}.faixa figure{flex:1 1 0}}
 .chk{list-style:none;padding:0;margin:0}
-.chk li{position:relative;padding-left:40px;margin-bottom:14px}
+.chk li{position:relative;padding-left:38px;margin-bottom:13px}
 .chk li::before{content:"";position:absolute;left:0;top:3px;width:24px;height:24px;border-radius:7px;background:var(--m)}
-.chk li::after{content:"";position:absolute;left:8px;top:7px;width:6px;height:12px;border:solid #15161c;border-width:0 3px 3px 0;transform:rotate(45deg)}
-.nao li::before{background:transparent;border:3px solid #555a66}.nao li::after{display:none}
-/* prompt */
-.prompt{background:var(--card);border:2px solid var(--linha);border-radius:18px;padding:18px 20px;font:16px/1.5 ui-monospace,Consolas,monospace;color:#d7dae2}
-.prompt span{display:block;font:800 14px "Barlow Condensed";letter-spacing:2px;text-transform:uppercase;color:var(--m);margin-bottom:6px}
-/* duas colunas imagem/texto */
-.dupla{display:grid;gap:28px;align-items:center}
-@media(min-width:860px){.dupla{grid-template-columns:1fr 1fr}}
-.duo-img{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.duo-img img{border-radius:18px;border:3px solid var(--linha);aspect-ratio:9/16;object-fit:cover}
-/* oferta */
-.oferta{background:var(--card);border:3px solid var(--m);border-radius:26px;padding:30px 24px;text-align:center;max-width:560px;margin:0 auto}
-.oferta .preco{font:800 72px/1 "Barlow Condensed";color:#fff;margin:10px 0 4px}
-.oferta .de{color:var(--mut);text-decoration:line-through;font-size:18px}
-.oferta ul{text-align:left;margin:22px 0 26px}
-.planos{display:grid;gap:22px;align-items:stretch}
-.planos .oferta{display:flex;flex-direction:column;align-items:center}
-.planos .oferta ul{align-self:stretch}
-.planos .oferta .btn{margin-top:auto}
-@media(min-width:860px){.planos{grid-template-columns:1fr 1fr}}
-.oferta{position:relative;border-color:var(--linha);width:100%}
-.oferta.destaque{border-color:var(--m);box-shadow:0 0 0 4px rgba(245,184,46,.12)}
-.oferta .off{position:absolute;top:-18px;right:18px;background:#e5484d;color:#fff;font:800 24px/1 "Barlow Condensed",sans-serif;padding:10px 14px;border-radius:12px;transform:rotate(4deg);box-shadow:0 4px 0 #9b2a2e}
-.oferta .tag{margin-bottom:6px}
-/* faq */
-details{border-bottom:2px solid var(--linha);padding:18px 0}
-summary{cursor:pointer;list-style:none;font:800 24px/1.1 "Barlow Condensed";text-transform:uppercase;display:flex;justify-content:space-between;gap:14px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--m);font-size:30px;line-height:.8}
-details[open] summary::after{content:"–"}
-details p{margin:12px 0 0;color:#cfccc4}
-/* rodape e barra fixa */
-footer{padding:40px 22px 120px;color:var(--mut);font-size:14px;text-align:center}
-.fixa{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(21,22,28,.94);backdrop-filter:blur(8px);border-top:2px solid var(--linha);transform:translateY(110%);transition:transform .25s;z-index:10}
-.fixa.on{transform:none}
-.fixa .btn{width:100%;font-size:22px;padding:16px}
-@media(min-width:860px){.fixa{display:none}}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.reveal.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+.chk li::after{content:"";position:absolute;left:8px;top:7px;width:6px;height:12px;border:solid var(--tinta);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.faz{margin-top:38px}
+@media(min-width:760px){.faz{columns:2;column-gap:48px}.faz li{break-inside:avoid}}
+
+/* ---------- passos e guia ---------- */
+.passos{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:30px;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:64px 1fr;gap:4px 14px;grid-template-rows:auto 1fr}
+.passos li::before{content:counter(p);grid-row:span 2;font:800 92px/.78 var(--titulo);color:var(--m)}
+.passos p{margin:0;color:#ddd1e2}
+@media(min-width:900px){.passos{grid-template-columns:repeat(3,1fr);gap:36px}}
+.guia{display:grid;gap:34px}.guia>*{min-width:0}
+.caps{list-style:none;padding:0;margin:0}
+.caps li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--linha);align-items:baseline}
+.caps b{font:800 25px/1 var(--titulo);color:var(--m);min-width:34px;font-variant-numeric:tabular-nums}
+@media(min-width:900px){.guia{grid-template-columns:.8fr 1.2fr;gap:60px}}
+
+/* ---------- oferta ---------- */
+.planos{display:grid;gap:34px;margin-top:40px}
+.oferta{position:relative;display:flex;flex-direction:column;align-items:center;background:var(--carta);border:2px solid var(--linha);border-radius:26px;padding:32px 22px;text-align:center}
+.oferta.destaque{border:3px solid var(--m)}
+.oferta .preco{font:800 76px/1 var(--titulo);color:#fff;margin:8px 0 4px}.oferta .de{color:var(--mut);text-decoration:line-through;margin-top:10px}.parc{font-size:16px;color:var(--mut)}
+.oferta ul{text-align:left;margin:24px 0 26px;align-self:stretch}.oferta .btn{margin-top:auto}
+.oferta .off{position:absolute;top:-18px;right:18px;background:var(--escama);color:#fff;font:800 24px/1 var(--titulo);padding:10px 14px;border-radius:12px;transform:rotate(4deg)}
+@media(min-width:860px){.planos{grid-template-columns:1fr 1fr;max-width:980px;margin-left:auto;margin-right:auto}.oferta{padding:38px 34px}}
+
+/* ---------- perguntas e fim ---------- */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--linha)}
+summary{cursor:pointer;list-style:none;font:800 25px/1.1 var(--titulo);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--m);font-size:32px;line-height:1}details[open] summary::after{content:"–"}
+details p{color:#ddd1e2;max-width:62ch;margin:0 0 20px}
+.fim{text-align:center;padding-top:30px}.fim img{width:min(340px,72vw);margin:0 auto 30px}
+footer{padding-top:30px;padding-bottom:120px;color:var(--mut);font-size:14px;text-align:center}
+.fixa{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(23,15,38,.95);border-top:1px solid var(--linha);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s;z-index:10}
+.fixa.on{transform:none;visibility:visible}.fixa .btn{width:100%;font-size:23px;padding:16px;box-shadow:0 4px 0 #a06f0c}
+@media(min-width:860px){.fixa{display:none}footer{padding-bottom:50px}}
+@media(prefers-reduced-motion:reduce){.dr.dr{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div class="w top"><span class="tag">Animarverse</span><a class="mini" href="#oferta">Quero o kit →</a></div>
-
-<!-- HERO -->
-<header class="w hero">
-  <div>
-    <div class="kick">Guia + skill para o Claude</div>
-    <h1>Crie sua série <span class="m">animada</span> com IA</h1>
-    <p class="sub">Personagens, cenários, roteiro, legenda e o vídeo pronto pra postar no Reels. Você pede em uma frase, o Claude faz o resto. <b>Sem saber desenhar e sem saber programar.</b></p>
-    <a class="btn cta" href="#oferta">Quero criar a minha série</a>
-    <div class="selo">Acesso imediato · PDF + skill pra baixar</div>
+<header class="hero">
+  <div class="w top"><span class="tag">Animarverse</span><a href="#oferta">Ver os kits</a></div>
+  <div class="w palco">
+    <h1>Crie sua série animada com IA</h1>
+    <div class="tela"><div class="aparelho">
+      <img class="dr areia" src="img/dragao-areia.webp" alt="" width="400" height="170">
+      <img class="dr gelo" src="img/dragao-gelo.webp" alt="" width="440" height="194">
+      <img class="dr pai" src="img/dragao-pai.webp" alt="" width="640" height="282">
+      <div class="cel"><video id="trailer" src="img/trailer.mp4" poster="img/trailer-capa.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Trailer da série Ferreiro Nível 3: cinco dragões perseguem um filhote"></video>
+        <button class="som" id="som" type="button">Ligar o som</button></div>
+      <img class="dr pet" src="img/dragao-pet.webp" alt="Tião e Bia fugindo montados num dragão vermelho" width="842" height="502"></div>
+      <p class="quem"><b>Ferreiro Nível 3</b>, a série que a gente cria com IA no @animarverso</p>
+    </div>
+    <div class="acao">
+      <p class="sub">Você conta a ideia em uma frase. O Claude escreve o roteiro, desenha os personagens e monta o vídeo vertical, pronto pro Reels. Sem desenhar e sem programar.</p>
+      <a class="btn" id="cta1" href="#oferta">Quero criar a minha série</a>
+      <div class="selo">A partir de R$ 7,90. Acesso imediato no e-mail.</div>
+    </div>
   </div>
-  <div class="cel"><video src="img/demo.mp4" poster="img/demo-capa.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="chip">Feito com a skill</span></div>
+  <svg class="serra" viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true"><path fill="#7b3560" d="M0 120 130 50 250 112 400 22 560 118 720 46 860 110 1030 14 1190 108 1330 48 1440 96V190H0z"/><path fill="#4a2350" d="M0 150 170 92 320 148 500 78 690 152 880 86 1060 150 1230 80 1440 146V190H0z"/><path fill="#170f26" d="M0 176 210 136 420 178 640 130 850 176 1100 134 1290 174 1440 148V190H0z"/></svg>
 </header>
 
-<!-- GANCHO -->
-<section class="alt">
+<main>
+<section id="monta">
   <div class="w">
-    <div class="kick">Você já viu essas animações</div>
-    <h2>Parece coisa de <span class="m">estúdio.</span> Não é.</h2>
-    <p>Aquelas séries animadas com personagem carismático, legenda amarela e "comenta 1 ou 2" no final estão prendendo muita gente no Reels. Quem assiste o episódio 1 segue o perfil pra ver o 2.</p>
-    <p>A boa notícia: dá pra fazer igual, do seu computador, com a IA fazendo o trabalho pesado. Este kit te mostra o caminho e te entrega a ferramenta pronta.</p>
-  </div>
-  <div class="w" style="margin-top:26px">
-    <div class="faixa">
-      <img src="img/g_p01.jpg" alt="Quatro personagens lado a lado num campo low-poly" loading="lazy">
-      <img src="img/e_p04.jpg" alt="Personagem de costas diante de cinco gosmas verdes" loading="lazy">
-      <img src="img/g_p07.jpg" alt="Herói enfrentando o rei gosma no deserto" loading="lazy">
-      <img src="img/g_p09.jpg" alt="Painel de ciência explicando por que o bocejo pega" loading="lazy">
-      <img src="img/g_p03.jpg" alt="Dois personagens na floresta à noite com fogueira" loading="lazy">
-      <img src="img/e_p11.jpg" alt="Vilão de capuz com olhos vermelhos, nível 99" loading="lazy">
-      <img src="img/g_p10.jpg" alt="Tela final com a enquete 1 ou 2" loading="lazy">
-      <img src="img/g_p04.jpg" alt="Personagem andando na cidade à noite" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<!-- COMO FUNCIONA -->
-<section>
-  <div class="w">
-    <div class="kick">Como funciona</div>
-    <h2>Do prompt ao Reels em <span class="m">3 passos</span></h2>
-    <div class="grid g3">
-      <div class="card reveal"><div class="n">1</div><h3>Instala a skill</h3><p>Uns 10 minutos, uma vez só. O guia mostra o passo a passo com o Claude te ajudando.</p></div>
-      <div class="card reveal"><div class="n">2</div><h3>Pede a série</h3><p>Escreve o tema e os personagens. O Claude cria o roteiro, as cenas e a curiosidade do episódio.</p></div>
-      <div class="card reveal"><div class="n">3</div><h3>Recebe o vídeo</h3><p>Um MP4 vertical pronto pro Reels e o TikTok, com legenda e a enquete no final.</p></div>
-    </div>
-    <div class="prompt reveal" style="margin-top:22px"><span>Literalmente assim</span>Cria uma série animada sobre uma estudante que cai dentro de um jogo. Faz o episódio 1.</div>
-  </div>
-</section>
-
-<!-- O QUE VEM -->
-<section class="alt">
-  <div class="w">
-    <div class="kick">O que você recebe</div>
-    <h2>O kit <span class="m">completo</span></h2>
-    <div class="kit">
-      <div class="card reveal"><div class="n">1</div><div><h3>Guia em PDF · 21 páginas</h3><p>Visual, direto e cheio de imagens. Da instalação ao post publicado, com os prompts prontos pra copiar.</p></div></div>
-      <div class="card reveal"><div class="n">2</div><div><h3>Skill Animarverse</h3><p>O "cérebro extra" que faz o Claude saber criar personagens, cenários, roteiro, legenda e o vídeo final.</p></div></div>
-      <div class="card reveal"><div class="n">3</div><div><h3>5 séries prontas <span class="m" style="font-size:20px">· Kit Completo</span></h3><p>Personagens, mundo e o episódio 1 de cinco séries diferentes, prontos pra gerar e postar.</p></div></div>
-      <div class="card reveal"><div class="n">4</div><div><h3>Biblioteca de prompts</h3><p>Os comandos certos pra série nova, próximo episódio, refazer cena, mais impacto e legenda do post.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- A SKILL -->
-<section>
-  <div class="w dupla">
-    <div class="duo-img reveal"><img src="img/g_p05.jpg" alt="Herói de costas numa caverna com cristais" loading="lazy"><img src="img/g_p08.jpg" alt="Personagem comemorando level up na neve" loading="lazy"></div>
-    <div>
-      <div class="kick">O que a skill faz por você</div>
-      <h2>Você dirige. <span class="m">A IA anima.</span></h2>
-      <ul class="chk">
-        <li>Personagens 2D com expressões, poses e plaquinha de nível</li>
-        <li>6 cenários low-poly em dia, tarde, noite, deserto e neve</li>
-        <li>Monstros, chefão, fogueira, portal, cristais e baú</li>
-        <li>Legenda automática de 3 palavras com destaque amarelo</li>
-        <li>Painel de curiosidade científica e tela de enquete "1 ou 2"</li>
-        <li>Narração com vozes do ElevenLabs ou com a sua própria voz</li>
-        <li>Vídeo vertical 1080x1920 pronto pro Reels e o TikTok</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- GUIA -->
-<section class="alt">
-  <div class="w">
-    <div class="kick">Dentro do guia</div>
-    <h2>Os <span class="m">10 capítulos</span></h2>
-    <ul class="caps">
-      <li><b>01</b>Baixe e instale a skill</li>
-      <li><b>02</b>Por que animação prende</li>
-      <li><b>03</b>Anatomia de um episódio que segura até o fim</li>
-      <li><b>04</b>Crie personagens que o público reconhece</li>
-      <li><b>05</b>Monte os cenários</li>
-      <li><b>06</b>Voz e legenda</li>
-      <li><b>07</b>Do roteiro ao MP4</li>
-      <li><b>08</b>Postar e crescer com a enquete</li>
-      <li><b>09</b>Biblioteca de prompts</li>
-      <li><b>10</b>Deu ruim, e agora?</li>
-    </ul>
-  </div>
-</section>
-
-<!-- PRA QUEM -->
-<section>
-  <div class="w">
-    <div class="grid" style="max-width:640px;margin:0 auto">
-      <div class="card reveal">
-        <h3 class="m" style="font-size:34px;margin-bottom:16px">É pra você se</h3>
-        <ul class="chk">
-          <li>Quer um perfil que cresce com conteúdo próprio</li>
-          <li>Tem ideia de história mas não sabe animar</li>
-          <li>Cria conteúdo e quer um formato que gera comentário</li>
-          <li>Quer usar IA de um jeito que ninguém do seu nicho usa</li>
-        </ul>
+    <h2>Monta o seu <span class="m">episódio 1</span></h2>
+    <p class="lead">Escolhe três coisas. O texto que aparece é o que você manda pro Claude com a skill instalada.</p>
+    <div class="monta">
+      <form id="form">
+        <fieldset><legend>Quem é?</legend><div class="ops" data-g="quem"></div></fieldset>
+        <fieldset><legend>Onde começa?</legend><div class="ops" data-g="onde"></div></fieldset>
+        <fieldset style="margin-bottom:0"><legend>O que dá errado?</legend><div class="ops" data-g="erro"></div></fieldset>
+      </form>
+      <div>
+        <div class="pedido">
+          <figure><img id="cen" src="img/serie-turno.jpg" alt="Exemplo de cenário do kit"><figcaption>Cenário que vem no kit</figcaption></figure>
+          <p id="texto" aria-live="polite">Cria uma série animada sobre <b>uma entregadora da madrugada</b>. A história começa <b>numa cidade à noite</b> e <b>um portal abre do nada</b>. Faz o episódio 1.</p>
+        </div>
+        <div class="botoes"><button class="btn liso" id="copiar" type="button">Copiar o texto</button><a class="btn" href="#oferta">Quero a skill</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- OFERTA -->
-<section id="oferta" class="alt">
+<section class="noite">
   <div class="w">
-    <div style="text-align:center;margin-bottom:28px"><div class="kick">Escolha o seu kit</div><h2>Do prompt ao <span class="m">Reels</span></h2></div>
+    <h2>O que segura a pessoa <span class="m">até o fim</span></h2>
+    <p class="lead">Três momentos tirados dos nossos episódios. O guia ensina a colocar cada um na sua história.</p>
+    <div class="momentos">
+      <article><video src="img/clip-gancho.mp4" poster="img/clip-gancho.jpg" muted loop playsinline preload="none" aria-label="Cinco dragões descem sobre o ninho"></video><div><h3>Começa no perigo</h3><p>Cinco dragões na tela antes do terceiro segundo. A explicação vem depois.</p></div></article>
+      <article><video src="img/clip-numero.mp4" poster="img/clip-numero.jpg" muted loop playsinline preload="none" aria-label="O nível do Tião sobe na tela"></video><div><h3>Tem número mexendo</h3><p>O nível sobe, a vida cai, o tempo acaba. A pessoa fica pra ver onde para.</p></div></article>
+      <article><video src="img/clip-voto.mp4" poster="img/clip-voto.jpg" muted loop playsinline preload="none" aria-label="Votação entre ESCONDE e VOA"></video><div><h3>Quem assiste decide</h3><p>O público escolhe a próxima parte nos comentários e volta pra ver se ganhou.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2>O que sai <span class="m">do kit</span></h2>
+    <p class="lead">Tudo aqui foi gerado com a mesma skill que você recebe. O vídeo é o episódio de exemplo. As outras cinco séries vêm prontas no Kit Completo.</p>
+    <div class="faixa" tabindex="0" role="group" aria-label="Séries feitas com o kit">
+      <figure><video src="img/portal7.mp4" poster="img/portal7.jpg" muted loop playsinline preload="none" aria-label="Trecho da série Portal 7"></video><figcaption><b>Portal 7</b>Uma estudante cai dentro de um jogo</figcaption></figure>
+      <figure><img src="img/serie-turno.jpg" alt="Duda diante de uma porta mágica na rua à noite" loading="lazy"><figcaption><b>Turno da Noite</b>A entrega 47 chega meia-noite e um</figcaption></figure>
+      <figure><img src="img/serie-rei.jpg" alt="Caio de costas diante do Rei Gosma" loading="lazy"><figcaption><b>Rei do Deserto</b>49 graus e um chefão de vida cheia</figcaption></figure>
+      <figure><img src="img/serie-caverna.jpg" alt="Amigos diante de um baú numa caverna de cristais" loading="lazy"><figcaption><b>Caverna 9</b>Nove cavernas no mapa. Esta é a décima</figcaption></figure>
+      <figure><img src="img/serie-escola.jpg" alt="Pedro comemorando com o cajado na frente do castelo" loading="lazy"><figcaption><b>Escola de Magos</b>O aluno nota 2 tenta um feitiço</figcaption></figure>
+      <figure><img src="img/serie-vila.jpg" alt="Rainha do gelo na floresta nevada à noite" loading="lazy"><figcaption><b>Vila Congelada</b>O avô acorda depois de 100 anos</figcaption></figure>
+    </div>
+    <ul class="chk faz">
+      <li>Personagens com expressões, poses, luz e sombra</li>
+      <li>7 cenários: campo, floresta, cidade, castelo, caverna, vulcão e quarto</li>
+      <li>Câmera de cinema: close, plano aberto e por cima do ombro</li>
+      <li>Chefão, golem, fantasma, morcego, portal, cristais e baú</li>
+      <li>Legenda automática de 3 palavras com destaque amarelo</li>
+      <li>Painel de curiosidade e enquete "comenta 1 ou 2" no final</li>
+      <li>Narração com ElevenLabs ou com a sua própria voz</li>
+      <li>Vídeo vertical 1080x1920 pronto pro Reels e o TikTok</li>
+    </ul>
+  </div>
+</section>
+
+<section class="noite">
+  <div class="w">
+    <h2>Da ideia ao vídeo em <span class="m">3 passos</span></h2>
+    <ol class="passos">
+      <li><h3>Instala a skill</h3><p>Uns 10 minutos, uma vez só. O guia mostra o passo a passo com o Claude te ajudando.</p></li>
+      <li><h3>Pede a série</h3><p>Escreve o tema e os personagens. O Claude cria o roteiro, as cenas e a curiosidade do episódio.</p></li>
+      <li><h3>Posta o episódio</h3><p>Sai um MP4 com legenda e enquete. O público vota, você pede a parte 2.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="w guia">
+    <div><h2>Dentro <span class="m">do guia</span></h2><p class="lead">21 páginas em PDF, feitas pra ler no celular. Da instalação ao post publicado, com os prompts prontos pra copiar.</p></div>
+    <ul class="caps">
+      <li><b>01</b>Baixe e instale a skill</li><li><b>02</b>Por que animação prende</li><li><b>03</b>Anatomia de um episódio que segura até o fim</li><li><b>04</b>Crie personagens que o público reconhece</li><li><b>05</b>Monte os cenários</li><li><b>06</b>Voz e legenda</li><li><b>07</b>Do roteiro ao MP4</li><li><b>08</b>Postar e crescer com a enquete</li><li><b>09</b>Biblioteca de prompts</li><li><b>10</b>Deu ruim, e agora?</li>
+    </ul>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section id="oferta" class="noite">
+  <div class="w">
+    <h2 class="centro">Escolha o seu kit</h2>
     <div class="planos">
-      <div class="oferta reveal">
-        <span class="off">-58%</span>
+      <div class="oferta">
+        <span class="off">-60%</span>
         <span class="tag">Essencial</span>
-        <div class="de">De R$ 47,00</div>
-        <div class="preco">R$ 19,90</div>
-        <div class="mut" style="font-size:15px">ou 4x de R$ 5,63 no cartão</div>
+        <div class="de">De R$ 19,90</div>
+        <div class="preco">R$ 7,90</div>
+        <div class="parc">Pagamento único</div>
         <ul class="chk">
           <li>Guia em PDF com 21 páginas</li>
           <li>Skill Animarverse para o Claude</li>
@@ -249,12 +262,12 @@ footer{padding:40px 22px 120px;color:var(--mut);font-size:14px;text-align:center
         </ul>
         <a class="btn full cta" href="https://pay.cakto.com.br/3fbda6c_1428521" target="_blank" rel="noopener">Quero o Essencial</a>
       </div>
-      <div class="oferta destaque reveal">
+      <div class="oferta destaque">
         <span class="off">-58%</span>
         <span class="tag">Kit Completo</span>
-        <div class="de">De R$ 111,00</div>
-        <div class="preco">R$ 47,00</div>
-        <div class="mut" style="font-size:15px">Tudo do Essencial + bônus</div>
+        <div class="de">De R$ 47,00</div>
+        <div class="preco">R$ 19,90</div>
+        <div class="parc">Tudo do Essencial + bônus</div>
         <ul class="chk">
           <li>Guia em PDF com 21 páginas</li>
           <li>Skill Animarverse para o Claude</li>
@@ -266,41 +279,61 @@ footer{padding:40px 22px 120px;color:var(--mut);font-size:14px;text-align:center
         <a class="btn full cta" href="https://pay.cakto.com.br/3fwr849_1428623" target="_blank" rel="noopener">Quero o Kit Completo</a>
       </div>
     </div>
-    <div class="selo" style="text-align:center;margin-top:18px">Pagamento seguro pela Cakto · Acesso imediato no e-mail</div>
+    <div class="selo centro">Pagamento seguro pela Cakto · Acesso imediato no e-mail</div>
   </div>
 </section>
 
-<!-- FAQ -->
 <section>
-  <div class="w">
-    <div class="kick">Perguntas</div>
+  <div class="w faq">
     <h2>Ficou alguma <span class="m">dúvida?</span></h2>
+    <details><summary>Meu vídeo sai igual ao Ferreiro Nível 3?</summary><p>O Ferreiro é a nossa série, feita com uma versão mais avançada, com cenário 3D e dragões desenhados só pra ela. O kit entrega o estilo que você vê em "O que sai do kit": personagens 2D com luz e sombra em cenários com profundidade, na mesma fórmula de episódio.</p></details>
     <details><summary>Preciso saber programar?</summary><p>Não. Você conversa com o Claude em português e ele faz os comandos. O guia mostra exatamente o que escrever.</p></details>
-    <details><summary>Funciona no celular?</summary><p>A criação é no computador (Windows ou Mac), no app do Claude. O vídeo que sai de lá você manda pro celular e posta normalmente.</p></details>
     <details><summary>Preciso pagar o Claude?</summary><p>Sim. A skill funciona no app do Claude para computador, que precisa de uma assinatura paga (Pro ou superior). O kit não inclui a assinatura.</p></details>
+    <details><summary>Funciona no celular?</summary><p>A criação é no computador (Windows ou Mac), no app do Claude. O vídeo que sai de lá você manda pro celular e posta normalmente.</p></details>
     <details><summary>E a voz dos personagens?</summary><p>Você pode usar o ElevenLabs (tem plano grátis) ou gravar as falas no celular. Sem voz, o vídeo sai com legenda e serve pra testar.</p></details>
-    <details><summary>Posso criar qualquer tipo de série?</summary><p>Sim: aventura, fantasia, escola, mistério, humor. Você escolhe o tema, os personagens e o tom. O estilo visual é o low-poly com personagens 2D do kit.</p></details>
-    <details><summary>Como recebo o kit?</summary><p>Logo depois do pagamento você recebe o acesso ao PDF e à skill para baixar.</p></details>
+    <details><summary>Posso criar qualquer tipo de série?</summary><p>Sim: aventura, fantasia, escola, mistério, humor. Você escolhe o tema, os personagens e o tom.</p></details>
+    <details><summary>Como recebo o kit?</summary><p>Logo depois do pagamento você recebe no e-mail o acesso ao PDF e à skill para baixar.</p></details>
   </div>
 </section>
 
-<section style="padding-top:20px;text-align:center">
+<section class="fim">
   <div class="w">
-    <h2>Seu episódio 1 está a <span class="m">um prompt</span> de distância</h2>
-    <a class="btn cta" href="#oferta" style="margin-top:14px">Quero o kit</a>
+    <img src="img/atchim.webp" alt="Filhote de dragão dormindo" loading="lazy">
+    <h2>Seu episódio 1 começa com <span class="m">uma frase</span></h2>
+    <a class="btn" href="#oferta" style="margin-top:14px">Quero criar a minha série</a>
   </div>
 </section>
+</main>
 
-<footer class="w">Animarverse · Kit "Do prompt ao Reels"<br>Claude é uma marca da Anthropic. Este kit não é um produto oficial da Anthropic.</footer>
-
-<div class="fixa" id="fixa"><a class="btn cta" href="#oferta">Quero criar a minha série</a></div>
+<footer class="w">Animarverse<br>Claude é uma marca da Anthropic. Este kit não é um produto oficial da Anthropic.</footer>
+<div class="fixa" id="fixa"><a class="btn" href="#oferta">Quero criar a minha série</a></div>
 
 <script>
 // Links de checkout e preços ficam direto nos cartões da seção #oferta.
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .15 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-const fixa = document.getElementById('fixa'), oferta = document.getElementById('oferta');
-addEventListener('scroll', () => { const r = oferta.getBoundingClientRect(); fixa.classList.toggle('on', scrollY > 600 && (r.top > innerHeight || r.bottom < 0)); }, { passive: true });
+const $ = id => document.getElementById(id);
+// trailer: liga o som e recomeça do início
+const tr = $('trailer'), som = $('som');
+som.onclick = () => { tr.muted = !tr.muted; if (!tr.muted) tr.currentTime = 0; tr.play().catch(() => {}); som.textContent = tr.muted ? 'Ligar o som' : 'Desligar o som'; };
+// vídeos só tocam quando estão na tela (economiza internet do celular)
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (calmo) { tr.removeAttribute('autoplay'); tr.pause(); tr.controls = true; som.hidden = true; }
+const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (calmo) return; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { threshold: .25 });
+document.querySelectorAll('video').forEach(v => { if (calmo && v !== tr) v.controls = true; vio.observe(v); });
+// monta o episódio: [botão, trecho do pedido, imagem do cenário]
+const OPS = {
+  quem: [['Uma entregadora', 'uma entregadora da madrugada'], ['Um aprendiz de mago', 'um aprendiz de mago que só tira nota 2'], ['Três amigos', 'três amigos que nunca leem a placa'], ['Um avô congelado', 'um avô que ficou 100 anos congelado']],
+  onde: [['Cidade à noite', 'numa cidade à noite', 'serie-turno'], ['Caverna', 'numa caverna cheia de cristais', 'serie-caverna'], ['Deserto', 'no meio do deserto', 'serie-rei'], ['Vila na neve', 'numa vila coberta de neve', 'lugar-neve'], ['Floresta', 'numa floresta escura', 'lugar-floresta'], ['Castelo', 'num castelo mal-assombrado', 'lugar-castelo'], ['Vulcão', 'no pé de um vulcão', 'lugar-vulcao']],
+  erro: [['Um portal abre', 'um portal abre do nada'], ['Aparece um chefão', 'um rei gosma gigante bloqueia o caminho'], ['Alguém de capuz', 'alguém de capuz já sabe o nome de todo mundo'], ['A bateria acaba', 'só restam 3% de bateria']]
+};
+for (const g in OPS) document.querySelector(`[data-g=${g}]`).innerHTML = OPS[g].map((o, i) => `<label><input type="radio" id="${g}${i}" name="${g}" value="${i}"${i ? '' : ' checked'}><span>${o[0]}</span></label>`).join('');
+const pega = g => OPS[g][+$('form').elements[g].value];
+function monta() { const o = pega('onde'); $('texto').innerHTML = `Cria uma série animada sobre <b>${pega('quem')[1]}</b>. A história começa <b>${o[1]}</b> e <b>${pega('erro')[1]}</b>. Faz o episódio 1.`; $('cen').src = `img/${o[2]}.jpg`; $('copiar').textContent = 'Copiar o texto'; }
+$('form').onchange = monta; $('form').onsubmit = e => e.preventDefault(); monta();
+$('copiar').onclick = async () => { try { await navigator.clipboard.writeText($('texto').textContent); $('copiar').textContent = 'Texto copiado'; } catch { getSelection().selectAllChildren($('texto')); $('copiar').textContent = 'Selecionado, é só copiar'; } };
+// botão fixo do celular
+const fixa = $('fixa'), naTela = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight - 40 && r.bottom > 0; };
+const barra = () => fixa.classList.toggle('on', !naTela($('cta1')) && !naTela($('oferta')));
+addEventListener('scroll', barra, { passive: true }); addEventListener('resize', barra); barra();
 </script>
 </body>
 </html>
