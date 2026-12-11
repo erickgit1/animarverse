@@ -138,6 +138,29 @@ footer{padding-top:30px;padding-bottom:120px;color:var(--mut);font-size:14px;tex
 .fixa{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(23,15,38,.95);border-top:1px solid var(--linha);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s;z-index:10}
 .fixa.on{transform:none;visibility:visible}.fixa .btn{width:100%;font-size:23px;padding:16px;box-shadow:0 4px 0 #a06f0c}
 @media(min-width:860px){.fixa{display:none}footer{padding-bottom:50px}}
+/* ---------- blocos que vieram da versão de 09/12 ---------- */
+.tres{display:grid;gap:16px;margin-top:30px}.tres>*{min-width:0}
+@media(min-width:860px){.tres{grid-template-columns:repeat(3,1fr);gap:22px}}
+.dor article{background:var(--carta);border:1px solid var(--linha);border-radius:20px;padding:24px}
+.dor .rot{font:800 15px/1 var(--titulo);letter-spacing:2px;text-transform:uppercase;color:var(--escama);margin-bottom:10px}
+.dor p{margin:0;color:#ddd1e2}.virada{font:800 clamp(30px,6vw,44px)/1 var(--titulo);text-transform:uppercase;text-align:center;margin:34px 0 0}
+.bonus figure{margin:0;background:var(--carta);border:1px solid var(--linha);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.bonus img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%}
+.bonus figcaption{padding:20px 22px 24px}.bonus figcaption p{margin:0;color:#ddd1e2}
+.bonus .tag{margin-bottom:10px}
+.quem2{display:grid;gap:18px;margin-top:30px}
+@media(min-width:760px){.quem2{grid-template-columns:1fr 1fr;gap:40px}}
+.quem2 h3{font-size:30px;margin-bottom:14px}.nao li::before{background:transparent;border:3px solid #6a5a80}.nao li::after{display:none}
+.autor{display:grid;gap:28px;align-items:center}
+.autor img{border-radius:22px;aspect-ratio:9/16;object-fit:cover;width:min(240px,60vw)}
+@media(min-width:860px){.autor{grid-template-columns:auto 1fr;gap:56px}}
+.arroba{font:800 26px/1 var(--titulo);color:var(--m);margin:-6px 0 16px}
+.eco{display:inline-block;margin-top:10px;font:800 17px/1 var(--titulo);text-transform:uppercase;letter-spacing:1px;background:rgba(74,222,128,.13);color:#6ee59a;padding:7px 11px;border-radius:8px}
+.garantia{display:flex;gap:22px;align-items:center;max-width:720px;margin:40px auto 0;border:2px dashed var(--linha);border-radius:22px;padding:22px}
+.garantia .sel{flex:0 0 96px;height:96px;border-radius:50%;background:var(--m);color:var(--tinta);display:grid;place-content:center;text-align:center;font:800 15px/.95 var(--titulo);text-transform:uppercase}
+.garantia .sel b{display:block;font-size:44px;line-height:.85}
+.garantia h3{font-size:28px;margin-bottom:6px}.garantia p{margin:0;color:#ddd1e2}
+@media(max-width:520px){.garantia{flex-direction:column;text-align:center}}
 @media(prefers-reduced-motion:reduce){.dr.dr{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -159,14 +182,26 @@ footer{padding-top:30px;padding-bottom:120px;color:var(--mut);font-size:14px;tex
     <div class="acao">
       <p class="sub">Você conta a ideia em uma frase. O Claude escreve o roteiro, desenha os personagens e monta o vídeo vertical, pronto pro Reels. Sem desenhar e sem programar.</p>
       <a class="btn" id="cta1" href="#oferta">Quero criar a minha série</a>
-      <div class="selo">A partir de R$ 7,90. Acesso imediato no e-mail.</div>
+      <div class="selo">A partir de R$ 7,90 · Acesso imediato · 7 dias de garantia</div>
     </div>
   </div>
   <svg class="serra" viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true"><path fill="#7b3560" d="M0 120 130 50 250 112 400 22 560 118 720 46 860 110 1030 14 1190 108 1330 48 1440 96V190H0z"/><path fill="#4a2350" d="M0 150 170 92 320 148 500 78 690 152 880 86 1060 150 1230 80 1440 146V190H0z"/><path fill="#170f26" d="M0 176 210 136 420 178 640 130 850 176 1100 134 1290 174 1440 148V190H0z"/></svg>
 </header>
 
 <main>
-<section id="monta">
+<section class="dor">
+  <div class="w">
+    <h2>Ideia você tem. <span class="m">O problema é animar.</span></h2>
+    <div class="tres">
+      <article><div class="rot">Custa caro</div><h3>Animador cobra por episódio</h3><p>Um episódio feito por estúdio sai caro. Pra postar toda semana, a conta não fecha.</p></article>
+      <article><div class="rot">Leva meses</div><h3>Aprender a animar demora</h3><p>Desenho, After Effects, Blender, edição. É muita ferramenta antes do primeiro vídeo sair.</p></article>
+      <article><div class="rot">Não prende</div><h3>Vídeo solto ninguém segue</h3><p>Sem gancho, sem personagem fixo e sem continuação, ninguém volta pra ver o próximo.</p></article>
+    </div>
+    <p class="virada">A skill resolve <span class="m">os três.</span></p>
+  </div>
+</section>
+
+<section class="noite" id="monta">
   <div class="w">
     <h2>Monta o seu <span class="m">episódio 1</span></h2>
     <p class="lead">Escolhe três coisas. O texto que aparece é o que você manda pro Claude com a skill instalada.</p>
@@ -187,7 +222,7 @@ footer{padding-top:30px;padding-bottom:120px;color:var(--mut);font-size:14px;tex
   </div>
 </section>
 
-<section class="noite">
+<section>
   <div class="w">
     <h2>O que segura a pessoa <span class="m">até o fim</span></h2>
     <p class="lead">Três momentos tirados dos nossos episódios. O guia ensina a colocar cada um na sua história.</p>
@@ -199,7 +234,7 @@ footer{padding-top:30px;padding-bottom:120px;color:var(--mut);font-size:14px;tex
   </div>
 </section>
 
-<section>
+<section class="noite">
   <div class="w">
     <h2>O que sai <span class="m">do kit</span></h2>
     <p class="lead">Tudo aqui foi gerado com a mesma skill que você recebe. O vídeo é o episódio de exemplo. As outras cinco séries vêm prontas no Kit Completo.</p>
@@ -224,7 +259,7 @@ footer{padding-top:30px;padding-bottom:120px;color:var(--mut);font-size:14px;tex
   </div>
 </section>
 
-<section class="noite">
+<section>
   <div class="w">
     <h2>Da ideia ao vídeo em <span class="m">3 passos</span></h2>
     <ol class="passos">
@@ -235,7 +270,7 @@ footer{padding-top:30px;padding-bottom:120px;color:var(--mut);font-size:14px;tex
   </div>
 </section>
 
-<section>
+<section class="noite">
   <div class="w guia">
     <div><h2>Dentro <span class="m">do guia</span></h2><p class="lead">21 páginas em PDF, feitas pra ler no celular. Da instalação ao post publicado, com os prompts prontos pra copiar.</p></div>
     <ul class="caps">
@@ -244,10 +279,45 @@ footer{padding-top:30px;padding-bottom:120px;color:var(--mut);font-size:14px;tex
   </div>
 </section>
 
+<section class="bonus">
+  <div class="w">
+    <h2>Só no Kit Completo: <span class="m">+3 bônus</span></h2>
+    <p class="lead">Pra você não começar do zero: séries, temas e legendas já pensados.</p>
+    <div class="tres">
+      <figure><img src="img/serie-rei.jpg" alt="Rei Gosma, chefão de uma das séries prontas" loading="lazy" style="object-position:50% 48%"><figcaption><span class="tag">Bônus 1</span><h3>5 séries prontas</h3><p>Personagens, mundo e o episódio 1 de cinco séries diferentes. É só pedir pra gerar e postar.</p></figcaption></figure>
+      <figure><img src="img/painel.jpg" alt="Painel de curiosidade científica" loading="lazy"><figcaption><span class="tag">Bônus 2</span><h3>30 temas de ciência</h3><p>Curiosidades que prendem, cada uma com a frase de abertura pronta pro gancho do episódio.</p></figcaption></figure>
+      <figure><img src="img/enquete.jpg" alt="Tela final com a enquete 1 ou 2" loading="lazy"><figcaption><span class="tag">Bônus 3</span><h3>Modelos de legenda</h3><p>Legendas de post feitas pra puxar comentário e fazer o público escolher o próximo episódio.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="noite">
+  <div class="w">
+    <h2>Feito pra <span class="m">você</span> se…</h2>
+    <div class="quem2">
+      <div><h3 class="m">É pra você</h3><ul class="chk"><li>Quer um perfil que cresce com conteúdo próprio</li><li>Tem ideia de história mas não sabe animar</li><li>Cria conteúdo e quer um formato que gera comentário</li><li>Quer usar IA de um jeito que ninguém do seu nicho usa</li></ul></div>
+      <div><h3 class="mut">Não é pra você</h3><ul class="chk nao"><li>Quer criar só pelo celular (a criação é no computador)</li><li>Não quer assinar o Claude</li><li>Procura animação 3D realista estilo cinema</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w autor">
+    <img src="img/trailer-capa.jpg" alt="Cena da série Ferreiro Nível 3" loading="lazy">
+    <div>
+      <h2>Quem criou <span class="m">o kit</span></h2>
+      <div class="arroba">@animarverso</div>
+      <p class="lead">Eu crio séries animadas com IA todo dia no meu perfil. O Ferreiro Nível 3 usa a versão mais avançada do método, com cenário 3D feito só pra ela.</p>
+      <p class="lead" style="margin:0">No kit eu coloquei a parte que funciona em qualquer computador: o mesmo jeito de escrever episódio que prende, a skill que anima e os prompts que eu uso.</p>
+    </div>
+  </div>
+</section>
+
 <!-- OFERTA -->
 <section id="oferta" class="noite">
   <div class="w">
     <h2 class="centro">Escolha o seu kit</h2>
+    <p class="centro mut" style="margin:-4px 0 0">Pagamento único. Sem mensalidade.</p>
     <div class="planos">
       <div class="oferta">
         <span class="off">-60%</span>
@@ -255,6 +325,7 @@ footer{padding-top:30px;padding-bottom:120px;color:var(--mut);font-size:14px;tex
         <div class="de">De R$ 19,90</div>
         <div class="preco">R$ 7,90</div>
         <div class="parc">Pagamento único</div>
+        <span class="eco">Você economiza R$ 12,00</span>
         <ul class="chk">
           <li>Guia em PDF com 21 páginas</li>
           <li>Skill Animarverse para o Claude</li>
@@ -267,7 +338,8 @@ footer{padding-top:30px;padding-bottom:120px;color:var(--mut);font-size:14px;tex
         <span class="tag">Kit Completo</span>
         <div class="de">De R$ 47,00</div>
         <div class="preco">R$ 19,90</div>
-        <div class="parc">Tudo do Essencial + bônus</div>
+        <div class="parc">Tudo do Essencial + 3 bônus</div>
+        <span class="eco">Você economiza R$ 27,10</span>
         <ul class="chk">
           <li>Guia em PDF com 21 páginas</li>
           <li>Skill Animarverse para o Claude</li>
@@ -280,6 +352,7 @@ footer{padding-top:30px;padding-bottom:120px;color:var(--mut);font-size:14px;tex
       </div>
     </div>
     <div class="selo centro">Pagamento seguro pela Cakto · Acesso imediato no e-mail</div>
+    <div class="garantia"><div class="sel"><b>7</b>dias</div><div><h3>Garantia de 7 dias</h3><p>Teste a skill nos seus vídeos. Se não for pra você, pede o reembolso em até 7 dias e recebe 100% do valor de volta.</p></div></div>
   </div>
 </section>
 
